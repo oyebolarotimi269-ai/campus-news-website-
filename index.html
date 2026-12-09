@@ -5,6 +5,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <input type="text" id="searchBox" onkeyup="searchNews()" placeholder="Search news..." style="width:90%; padding:12px; margin:15px; font-size:16px; border:1px solid #ccc; border-radius:8px;">
 <header>
 <h1>Campus News</h1>
 <p>Real stories for students, by students</p>
@@ -33,5 +34,19 @@
 <footer>
 <p>© 2026 Campus News by Oyebola Kanyinsola</p>
 </footer>
+  <script>
+function searchNews() {
+  let input = document.getElementById('searchBox').value.toLowerCase();
+  let cards = document.querySelectorAll('article, .news-card, .card, .post');
+  cards.forEach(function(card) {
+    let text = card.innerText.toLowerCase();
+    if (text.includes(input)) {
+      card.style.display = '';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+    </script>
 </body>
 </html>
